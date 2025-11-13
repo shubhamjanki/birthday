@@ -93,12 +93,47 @@ export default function CelebrationHero() {
   }, [isCakeVisible]);
 
   const handleShowCake = () => {
-    // First, animate the current content out
+    // First, animate the current content out and push it "back" for depth,
+    // then render the cake and make sure it's front-and-center.
     const fadeOutTl = gsap.timeline({
       onComplete: () => {
         // Once the fade-out is complete, update the state
         setContentVisible(false);
-        setCakeVisible(true); 
+        setCakeVisible(true);
+
+        // After state update / re-render, ensure the cake is front and centered
+        // and give the remaining content a subtle "pushed-back" look.
+        requestAnimationFrame(() => {
+          // small timeout to allow DOM to mount the cake image
+          setTimeout(() => {
+            if (cakeRef.current) {
+              // bring cake visually to the front and ensure centered transforms
+              gsap.set(cakeRef.current, {
+                zIndex: 100,
+                top: '50%',
+                left: '50%',
+                xPercent: -50,
+                yPercent: -50,
+              });
+              // a gentle pop-in (the existing isCakeVisible effect will also run)
+              gsap.fromTo(
+                cakeRef.current,
+                { opacity: 0, scale: 0.9, y: 40 },
+                { opacity: 1, scale: 1, y: 0, duration: 1.2, ease: 'power2.out' }
+              );
+            }
+
+            if (contentRef.current) {
+              // move content slightly back and scale down for depth
+              gsap.to(contentRef.current, {
+                duration: 0.8,
+                scale: 0.96,
+                z: -200,
+                ease: 'power3.out',
+              });
+            }
+          }, 40);
+        });
       }
     });
     
