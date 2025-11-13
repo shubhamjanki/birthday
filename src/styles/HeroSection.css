@@ -1,0 +1,169 @@
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e3f2fd 100%);
+  overflow: hidden;
+}
+
+.stars-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #ffd700;
+  border-radius: 50%;
+  animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { 
+    opacity: 0.2; 
+    transform: scale(1); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1.2); 
+  }
+}
+
+.hero-content-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* .circular-text {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  z-index: 1;
+} */
+
+.cake-container {
+  position: relative;
+  z-index: 10;
+}
+
+.cake-wrapper {
+  position: relative;
+}
+
+.pulse-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 4px solid;
+  animation: pulse-animation 3s ease-out infinite;
+}
+
+.pulse-circle-1 {
+  top: -32px;
+  left: -32px;
+  right: -32px;
+  bottom: -32px;
+  border-color: #ec4899;
+  opacity: 0.3;
+}
+
+.pulse-circle-2 {
+  top: -48px;
+  left: -48px;
+  right: -48px;
+  bottom: -48px;
+  border-color: #8b5cf6;
+  opacity: 0.2;
+  animation-duration: 4s;
+}
+
+@keyframes pulse-animation {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+}
+
+.cake-name {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.cake-name h2 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-family: cursive;
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  animation: bounce 2s infinite;
+}
+
+.scroll-indicator svg {
+  color: #8b5cf6;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .circular-text {
+    width: 380px;
+    height: 380px;
+  }
+
+  .cake-name h2 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .circular-text {
+    width: 300px;
+    height: 300px;
+  }
+
+  .cake-name h2 {
+    font-size: 2rem;
+  }
+}
